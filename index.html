@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fieldline: Physics C E&amp;M</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <button class="brand" id="brand">⚡ <span><b>Fieldline</b><small>Calculus-based Electricity &amp; Magnetism</small></span></button>
+    <nav>
+      <button class="link" id="sheet-btn" aria-expanded="false" aria-controls="sheet">Equations</button>
+      <button class="link" id="dash-btn">Dashboard</button>
+    </nav>
+  </header>
+
+  <div id="home-view" class="scroll">
+    <div class="page">
+      <section class="card hero">
+        <div>
+          <h2>Physics C: Electricity and Magnetism</h2>
+          <p>Six units of lessons and practice.</p>
+        </div>
+        <div class="mastery"><small>Course mastery</small><strong id="overall">0%</strong></div>
+      </section>
+      <section class="card legend">
+        <span><i class="sq proficient">✓</i> Proficient (4 of 4, first try, no hints)</span>
+        <span><i class="sq attempted"></i> Attempted</span>
+        <span><i class="sq"></i> Not started</span>
+        <button class="danger" id="reset-btn">Reset progress</button>
+      </section>
+      <section class="card review">
+        <div><h3>Review missed questions</h3><p id="review-text"></p></div>
+        <button class="primary" id="review-btn">Start review</button>
+      </section>
+      <div id="units"></div>
+    </div>
+  </div>
+
+  <div id="lesson-view" hidden>
+    <aside id="sidebar">
+      <button class="link menu-only" id="close-menu">✕ Close</button>
+      <h2 id="side-title"></h2>
+      <div id="side-list"></div>
+    </aside>
+    <main>
+      <div class="bar">
+        <button class="outline menu-only" id="menu-btn" aria-expanded="false" aria-controls="sidebar">☰ Lessons</button>
+        <div id="crumb"></div>
+        <button class="outline" id="restart-btn">Restart set</button>
+      </div>
+      <div class="scroll" id="work"><div class="page narrow" id="question"></div></div>
+      <footer>
+        <span id="counter"></span>
+        <button class="primary" id="next-btn" hidden></button>
+      </footer>
+    </main>
+  </div>
+
+  <section id="sheet" aria-label="Equations and constants" hidden>
+    <div class="sheet-head"><h2>Equations &amp; constants</h2><button class="link" id="sheet-close">✕ Close</button></div>
+    <h3>Constants</h3>
+    <p>$k = \frac{1}{4\pi\varepsilon_0} = 8.99\times10^9\ \mathrm{N{\cdot}m^2/C^2}$</p>
+    <p>$\varepsilon_0 = 8.85\times10^{-12}\ \mathrm{C^2/(N{\cdot}m^2)}$</p>
+    <p>$\mu_0 = 4\pi\times10^{-7}\ \mathrm{T{\cdot}m/A}$</p>
+    <p>$e = 1.60\times10^{-19}\ \mathrm{C}$</p>
+    <p>$m_e = 9.11\times10^{-31}\ \mathrm{kg}$</p>
+    <p>$m_p = 1.67\times10^{-27}\ \mathrm{kg}$</p>
+    <h3>Charges, fields and Gauss</h3>
+    <p>$F = k\frac{|q_1q_2|}{r^2}$</p>
+    <p>$\vec E = \frac{\vec F}{q}$</p>
+    <p>$\vec E = k\int\frac{dq}{r^2}\hat r$</p>
+    <p>$\Phi_E = \int\vec E\cdot d\vec A$</p>
+    <p>$\oint\vec E\cdot d\vec A = \frac{Q_{enc}}{\varepsilon_0}$</p>
+    <h3>Electric potential</h3>
+    <p>$V = k\sum\frac{q}{r}$</p>
+    <p>$\Delta V = -\int\vec E\cdot d\vec r$</p>
+    <p>$E_x = -\frac{dV}{dx}$</p>
+    <p>$\Delta U = q\,\Delta V$</p>
+    <h3>Conductors and capacitors</h3>
+    <p>$C = \frac{Q}{V}$</p>
+    <p>$C = \frac{\kappa\varepsilon_0 A}{d}$</p>
+    <p>$U = \tfrac12 CV^2$</p>
+    <p>$\text{Parallel: } C = \sum C_i$</p>
+    <p>$\text{Series: } \frac1C = \sum\frac{1}{C_i}$</p>
+    <h3>Circuits</h3>
+    <p>$I = \frac{dq}{dt} = nqv_dA$</p>
+    <p>$R = \frac{\rho L}{A}$</p>
+    <p>$V = IR$</p>
+    <p>$P = IV$</p>
+    <p>$\text{Series: } R = \sum R_i$</p>
+    <p>$\text{Parallel: } \frac1R = \sum\frac{1}{R_i}$</p>
+    <p>$\tau = RC$</p>
+    <h3>Magnetism</h3>
+    <p>$\vec F = q\vec v\times\vec B$</p>
+    <p>$\vec F = \int I\,d\vec l\times\vec B$</p>
+    <p>$d\vec B = \frac{\mu_0}{4\pi}\frac{I\,d\vec l\times\hat r}{r^2}$</p>
+    <p>$\oint\vec B\cdot d\vec l = \mu_0 I_{enc}$</p>
+    <p>$B_{solenoid} = \mu_0 nI$</p>
+    <p>$\vec\tau = \vec\mu\times\vec B$</p>
+    <h3>Induction</h3>
+    <p>$\Phi_B = \int\vec B\cdot d\vec A$</p>
+    <p>$\mathcal E = -\frac{d\Phi_B}{dt}$</p>
+    <p>$\mathcal E = -L\frac{dI}{dt}$</p>
+    <p>$U_L = \tfrac12 LI^2$</p>
+    <p>$\tau = \frac{L}{R}$</p>
+    <p>$\omega = \frac{1}{\sqrt{LC}}$</p>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+  <script src="js/parser.js"></script>
+  <script src="js/graphs.js"></script>
+  <script src="js/course.js"></script>
+  <script src="js/questions.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
